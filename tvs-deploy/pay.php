@@ -45,7 +45,7 @@ document.body.onbeforeunload = "";
     fill out the form below to pay dues, arrange for access to H2O,
     and/or make a contribution to the TVS. Returning members can also use this form to renew
     their membership and/or choose new options. If you would rather not use PayPal, you can click
-    <a title="TVS Membership Application" href="pdfs/TVSapplication.pdf" target="_blank">here</a>
+    <a title="TVS Membership Application" href="<?= e(publicDocumentPath('membership-application', 'pdfs/TVSapplication.pdf')) ?>" target="_blank">here</a>
     to download an application form in PDF format. Then mail the form along with a
     check to Tri-Valley Stargazers, P.O. Box 2476, Livermore, CA 94551-2476.</p>
     <br>
@@ -54,11 +54,11 @@ document.body.onbeforeunload = "";
 <div id="applicant">
     <h1 class="title">Complete your application by paying dues</h1>
 
-    <p>Thank you for submitting your membership application form. Before your application is complete,
+    <p><strong>Your membership application has been received. Please do not submit it again.</strong> Before your application is complete,
     you must still pay dues. You can do this by filling out the form below, where you can also
     arrange for access to H2O, and/or make a contribution to the TVS.
     If you would rather not use PayPal, you can click
-    <a title="TVS Membership Application" href="pdfs/TVSapplication.pdf" target="_blank">here</a>
+    <a title="TVS Membership Application" href="<?= e(publicDocumentPath('membership-application', 'pdfs/TVSapplication.pdf')) ?>" target="_blank">here</a>
     to download an application form in PDF format. Then mail the form along with a
     check to Tri-Valley Stargazers, P.O. Box 2476, Livermore, CA 94551-2476.</p>
 

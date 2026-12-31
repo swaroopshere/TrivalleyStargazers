@@ -10,28 +10,21 @@
 
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/calendar_data.php';
 
 /**
  * Main sync function
  */
 function syncGroupsIoCalendar(): array {
     try {
-        // Try to fetch from groups.io API
-        $events = fetchGroupsIoEvents();
-
-        if (empty($events)) {
-            // Fall back to reading existing calendar-data.json
-            $events = readLocalCalendarData();
-        }
-
-        if (empty($events)) {
-            return ['success' => false, 'error' => 'No events found', 'count' => 0];
-        }
+        $authoritative = true;
+        try { $events = fetchGroupsIoEvents(); }
+        catch (RuntimeException $e) { $authoritative = false; $events = readLocalCalendarData(); }
 
         // Store events in database
-        $count = storeEvents($events);
+        $count = storeEvents($events, $authoritative);
 
-        return ['success' => true, 'count' => $count];
+        return ['success' => true, 'count' => $count, 'warning' => $authoritative ? '' : 'The live calendar is unavailable. Loaded the last published calendar snapshot.'];
     } catch (Exception $e) {
         error_log('Calendar sync failed: ' . $e->getMessage());
         return ['success' => false, 'error' => $e->getMessage(), 'count' => 0];
@@ -42,49 +35,25 @@ function syncGroupsIoCalendar(): array {
  * Fetch events from groups.io API
  */
 function fetchGroupsIoEvents(): array {
-    $apiKey = GROUPS_IO_API_KEY;
-
-    if (empty($apiKey)) {
-        // No API key configured, return empty
-        return [];
+    $today = new DateTimeImmutable('now', new DateTimeZone('America/Los_Angeles'));
+    $query = http_build_query(['start'=>$today->format('Y-m-d').'T00:00:00.000Z',
+        'end'=>((int)$today->format('Y')+2).'-01-01T23:59:59.999Z','rsvponly'=>'false','timeZone'=>'local']);
+    $url = 'https://groups.io/g/trivalleystargazers/fetchevents?'.$query;
+    if (function_exists('curl_init')) {
+        $curl = curl_init($url);
+        curl_setopt_array($curl,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>30,
+            CURLOPT_USERAGENT=>'TVS-CalendarSync/1.0 (+https://www.trivalleystargazers.org/)',
+            CURLOPT_HTTPHEADER=>['X-Requested-With: XMLHttpRequest','Accept: application/json']]);
+        $response=curl_exec($curl);$status=(int)curl_getinfo($curl,CURLINFO_RESPONSE_CODE);curl_close($curl);
+        if($response===false || $status!==200)throw new RuntimeException('Public calendar unavailable (HTTP '.$status.')');
+    } else {
+        $context = stream_context_create(['http'=>['timeout'=>30,'header'=>"X-Requested-With: XMLHttpRequest\r\nAccept: application/json\r\nUser-Agent: TVS-CalendarSync/1.0\r\n"]]);
+        $response = @file_get_contents($url,false,$context);
+        if ($response === false) throw new RuntimeException('Public calendar unavailable');
     }
-
-    $groupName = GROUPS_IO_GROUP;
-    $url = "https://api.groups.io/v1/group/{$groupName}/events";
-
-    $context = stream_context_create([
-        'http' => [
-            'method' => 'GET',
-            'header' => [
-                "Authorization: Bearer {$apiKey}",
-                'Accept: application/json'
-            ],
-            'timeout' => 30
-        ]
-    ]);
-
-    $response = @file_get_contents($url, false, $context);
-
-    if ($response === false) {
-        return [];
-    }
-
-    $data = json_decode($response, true);
-
-    if (!isset($data['events']) || !is_array($data['events'])) {
-        return [];
-    }
-
-    return array_map(function($event) {
-        return [
-            'event_id' => $event['id'] ?? uniqid(),
-            'title' => $event['title'] ?? 'Untitled Event',
-            'event_date' => $event['start_date'] ?? null,
-            'event_time' => $event['start_time'] ?? null,
-            'description' => $event['description'] ?? '',
-            'location' => $event['location'] ?? ''
-        ];
-    }, $data['events']);
+    $entries = json_decode($response,true);
+    if (!is_array($entries) || !array_is_list($entries)) throw new RuntimeException('Invalid public calendar response');
+    return parseGroupsPublicCalendarData($entries);
 }
 
 /**
@@ -104,27 +73,16 @@ function readLocalCalendarData(): array {
         return [];
     }
 
-    $events = [];
-
-    foreach ($data as $event) {
-        // Parse the event format from calendar-data.json
-        $events[] = [
-            'event_id' => md5($event['title'] . ($event['startDate'] ?? '')),
-            'title' => $event['title'] ?? 'Star Party',
-            'event_date' => isset($event['startDate']) ? date('Y-m-d', strtotime($event['startDate'])) : null,
-            'event_time' => isset($event['startDate']) ? date('H:i:s', strtotime($event['startDate'])) : null,
-            'description' => $event['description'] ?? '',
-            'location' => $event['location'] ?? ''
-        ];
-    }
-
-    return $events;
+    return parsePublishedCalendarData($data);
 }
 
 /**
  * Store events in database
  */
-function storeEvents(array $events): int {
+function storeEvents(array $events, bool $authoritative = false): int {
+    $pdo = db()->getConnection();
+    $pdo->beginTransaction();
+    try {
     $count = 0;
 
     foreach ($events as $event) {
@@ -176,7 +134,16 @@ function storeEvents(array $events): int {
     // Clean up old events (more than 1 year old)
     dbExecute("DELETE FROM calendar_cache WHERE event_date < DATE_SUB(CURDATE(), INTERVAL 1 YEAR)");
 
+    if ($authoritative) {
+        $ids=array_column($events,'event_id');
+        $sql="DELETE FROM calendar_cache WHERE event_id LIKE 'groupsio-public-%' AND event_date>=? AND event_date<?";
+        $params=[date('Y-m-d'),((int)date('Y')+2).'-01-01'];
+        if($ids){$sql.=' AND event_id NOT IN ('.implode(',',array_fill(0,count($ids),'?')).')';$params=array_merge($params,$ids);}
+        dbExecute($sql,$params);
+    }
+    $pdo->commit();
     return $count;
+    } catch (Throwable $e) { if($pdo->inTransaction())$pdo->rollBack(); throw $e; }
 }
 
 // If called directly from command line or as API
@@ -213,6 +180,12 @@ if (php_sapi_name() === 'cli' || !defined('INCLUDED_FROM_ADMIN')) {
             exit;
         }
 
+        require_once __DIR__ . '/../includes/publishing.php';
+        requirePublisher();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            http_response_code(405); header('Allow: POST'); echo json_encode(['success'=>false,'error'=>'POST required']); exit;
+        }
+        requireCSRF();
         $_SESSION['last_calendar_sync'] = time();
         $result = syncGroupsIoCalendar();
         echo json_encode($result);

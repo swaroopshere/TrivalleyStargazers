@@ -51,6 +51,7 @@ include __DIR__ . '/includes/templates/header.php';
         Learn why you should <a href="membership.php">join the club</a> to get the most out of your
         amateur astronomy hobby in the east San Francisco Bay Area.
     </p>
+    <p>Read the <a href="<?= e(publicDocumentPath('privacy', 'pdfs/privacy-policy-september-2022.pdf')) ?>">Tri-Valley Stargazers Privacy Policy</a>.</p>
 </div>
 
 <?php if ($showAnnouncement): ?>
@@ -95,7 +96,9 @@ include __DIR__ . '/includes/templates/header.php';
                     <?php endif; ?>
 
                     <div class="meeting-description">
-                        <?php if ($publicMeeting['meeting_format'] === 'hybrid'): ?>
+                        <?php if (!empty($publicMeeting['description'])): ?>
+                            <?= nl2br(e($publicMeeting['description'])) ?>
+                        <?php elseif ($publicMeeting['meeting_format'] === 'hybrid'): ?>
                             This will be a hybrid meeting. The meeting will be held in person at the <?= e($publicMeeting['location']) ?> and will also be available via Zoom.
                         <?php elseif ($publicMeeting['meeting_format'] === 'zoom'): ?>
                             This meeting will be held via Zoom only.
@@ -153,6 +156,7 @@ include __DIR__ . '/includes/templates/header.php';
                     <?php else: ?>
                         <p class="text-muted">No board meeting currently scheduled.</p>
                     <?php endif; ?>
+                    <p>Board meetings take place at 7:30 PM on the Monday following the Club Meeting and are open to TVS members in good standing. Check the <a href="https://groups.io/g/trivalleystargazers/calendar" target="_blank" rel="noopener">club calendar</a> for current meeting details.</p>
                 </div>
             </div>
         </div>
@@ -214,6 +218,12 @@ include __DIR__ . '/includes/templates/header.php';
                     The admission is $3/car; please bring the exact amount.
                 </p>
             </div>
+            <?php endif; ?>
+
+            <?php if (!$showH2o): ?>
+            <p>No future H2O open-house date is currently listed. Check the
+                <a href="https://groups.io/g/trivalleystargazers/calendar" target="_blank">club calendar</a>
+                for the next confirmed date and caravan departure time.</p>
             <?php endif; ?>
 
             <?php if ($showTesla && $teslaEvents): ?>
@@ -338,7 +348,7 @@ include __DIR__ . '/includes/templates/header.php';
                         <h3 class="subtitle mt-0">TVS Crystal Wine Glasses</h3>
                         <p>
                             TVS is offering elegant crystal wine glasses for sale to club members.
-                            You don't have to drink wine to enjoy the beautiful TVS logo-etched stemware.
+                            You don't have to drink wine to enjoy the beautiful TVS logo-etched stemware. Use them for your favorite beverage or as a beautiful container for small plants. They make gifts for loved ones or friends.
                         </p>
                         <p>
                             Look for them at club meetings, where they will be sold for <strong>$10 each</strong>.
@@ -358,7 +368,7 @@ include __DIR__ . '/includes/templates/header.php';
                             <a href="https://business.landsend.com/" target="_blank"><strong>Land's End Corporate Sales</strong></a>.
                         </p>
                         <p class="text-sm text-muted mb-0">
-                            Specify TVS logo #0118948 and customer number 3452021.
+                            Specify TVS logo #0118948 and customer number 3452021. You will need to set up an account, which asks for the logo number. Check with Roland, who has ordered several to get a discount price.
                         </p>
                     </div>
                 </div>
@@ -387,12 +397,16 @@ include __DIR__ . '/includes/templates/header.php';
                                 'board' => 'Board',
                                 'h2o' => 'H2O',
                                 'tesla' => 'Tesla',
-                                'starparty' => 'Star Party'
+                                'starparty' => 'Star Party',
+                                'calendar' => 'Calendar'
                             ];
                             echo $badges[$event['event_type']] ?? 'Event';
                             ?>
                         </span>
                         <span class="event-title"><?= e($event['title']) ?></span>
+                        <?php if (!empty($event['event_time'])): ?>
+                        <span class="event-time"><?= formatTime($event['event_time']) ?></span>
+                        <?php endif; ?>
                         <?php if (!empty($event['location'])): ?>
                         <span class="event-location"><?= e($event['location']) ?></span>
                         <?php endif; ?>

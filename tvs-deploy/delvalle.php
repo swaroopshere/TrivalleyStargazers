@@ -1,167 +1,33 @@
 <?php
-/**
- * TVS Del Valle Observing Site Page
- *
- * Information about the Del Valle observing location
- * Converted from delvalle.shtml
- */
-
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/functions.php';
-
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/publishing.php';
+$siteGuide = publicDocumentPath('delvalle-site-guide', 'pdfs/delvalle.pdf');
 $pageTitle = 'Del Valle Observing Site - Tri-Valley Stargazers';
 $pageId = 'm_sites';
-
 include __DIR__ . '/includes/templates/header.php';
 ?>
-
-<div class="covid-notice">
-    Please read the latest about our COVID-19 rules:
-    <a href="covid3.php" title="Click me to read the rules">
-        <button class="covid-notice-link">Rules</button>
-    </a>
-</div>
-
-<a name="Anchor"></a>
 <h1 class="title">Del Valle Observing Site</h1>
-
-<div class="content">
-
-    <h2 class="subtitle">About the Del Valle observing site</h2>
-
-    <p>
-        The East Bay Regional Park District (EBRPD) has granted TVS a Special Usage Agreement which allows regular and
-        patron club members in good standing and their guests to observe at a specified hilltop location within the park
-        any night of the year beyond the 10:00 PM curfew and until daybreak. While this site is not as dark as
-        our <a href="h2o.php" title="Learn about the H2O observing site">Hidden Hill Observatory</a> observing site, it
-        is much closer to Livermore, and therefore more convenient. To access the Del Valle site, you need to fill out
-        and sign the user agreement below and submit it to the club. The agreement can also be found in
-        a <a href="pdfs/delvalle.pdf" title="See the Del Valle user agreement form">PDF file</a>. You must also notify
-        the East Bay Parks every time you intend to use Del Valle.
-    </p>
-
-    <p>
-        Here is the Clear Sky Chart for the Del Valle observing site:<br>
-        <a title="Click here to see the Clear Sky Chart for Del Valle" href="http://www.cleardarksky.com/c/DelValleCAkey.html" target="_blank">
-            <img src="http://cleardarksky.com/c/HiddenOBCAcs0.gif?1" alt="Clear Sky Chart">
-        </a>
-    </p>
-
-
-    <h2 class="subtitle">Notifying Del Valle Parks</h2>
-    <p>You must notify East Bay Parks when you intend to use Del Valle. Please send one copy of your email to each of the following:</p>
-    <ul>
-        <li>Park Supervisor Rick Parente rparente@ebparks.org</li>
-        <li>Del Valle Operations dvpark@ebparks.org</li>
-        <li>Dispatch dispatch@ebparks.org</li>
-    </ul>
-
-    <p>
-        Your email should include your name and cell number, your estimated arrival and departure times, and number of
-        vehicles in your group. Include a statement of the following: I am a current member of Tri-Valley Stargazers and
-        approved to use the Del Valle area accessed through Gate D3. I have reviewed my responsibilities according to the
-        TVS user agreement. I have also verified as of this email that there are no Red Flag notices listed for the
-        <a href="https://www.ebparks.org/public-safety/fire/fire-warning-info">fire warning</a> web site.
-    </p>
-
-
-    <h2 class="subtitle">Del Valle User Agreement</h2>
-
-    <p>In exchange for the opportunity to use the Del Valle observing site, I agree to:</p>
-    <ul>
-        <li>
-            Notify the Del Valle Park Staff, by email, of my intention to observe at the site, estimated arrival
-            and departure times and the number of vehicles in my group by no later than noon of the day of
-            my visit (preferably 24 hours in advance)<br>
-            o Park Supervisor Rick Parente rparente@ebparks.org<br>
-            o Del Valle Operations dvpark@ebparks.org<br>
-            o Dispatch dispatch@ebparks.org<br>
-        </li>
-        <li>
-            Verify that there is no Red Flag Warning posted for Del Valle at the
-            <a href="https://www.ebparks.org/alerts-closures" title="fire alerts">fire warning</a> web site.
-        </li>
-        <li>
-            Coordinate observing activities with others using the Del Valle site using a "Person-in-Charge" protocol (see below)
-        </li>
-        <li>
-            Lock the gate behind me after entering the observing site. The gate is secured with a daisy-chain of locks,
-            and the TVS lock is the only combination lock. I will never dummy-lock the gate.
-        </li>
-        <li>
-            Never give the lock combination to the site to anyone, including other club members; only board members
-            are authorized to do so.
-        </li>
-        <li>
-            Drive slowly and carefully while in the park to avoid raising any dust from the dirt road.
-        </li>
-        <li>
-            If ten (10) vehicles are already at the site, I will park my vehicle outside the gate along the paved road to
-            Del Valle Park.
-        </li>
-        <li>
-            Set up at the observing site next to the fork in the fire road (about 1/4 mile from the gate) and park
-            alongside the road, leaving adequate room for emergency vehicles to pass at all times. I won't park on top
-            of any tall, dry grass to avoid accidentally starting a fire.
-        </li>
-        <li>
-            Abide by all the rules established by TVS and EBRPD for the use of the site. I agree that these rules may be
-            changed by TVS or EBRPD at any time. A complete listing of the EBRPD rules can be found
-            <a href="https://library.municode.com/ca/east_bay_regional_park_district/codes/ordinance_38_-_rules_and_regulations?nodeId=IN">here</a>.
-            In particular, these include:
-            <ul>
-                <li>Absolutely no smoking or fires of any kind</li>
-                <li>No littering</li>
-                <li>No loud noises or music</li>
-                <li>No alcoholic beverages</li>
-            </ul>
-        </li>
-        <li>
-            Always personally escort any guests to and from the site and remain with them at all times while at the site.
-        </li>
-        <li>
-            Be responsible for ensuring that my guests abide by all the TVS and EBRPD rules while visiting the site.
-        </li>
-        <li>
-            Lock the gate behind me after leaving the observing site.
-        </li>
-        <li>
-            Carry a copy of this Agreement, counter-signed by the TVS Del Valle Coordinator or officer, with me
-            while I am at the site.
-        </li>
-    </ul>
-
-    <p>
-        By my signature below I show that I have read and understood the above conditions for observing at the Del Valle
-        site. I understand that the failure to comply with any of these conditions may result in the revocation of my
-        privileges.
-    </p>
-    <ul style="list-style-type:none">
-        <li>Print Name: ______________________________________________ Date: ____________________</li><br>
-        <li>Email: ___________________________________________________</li><br>
-        <li>Mobile phone number (for emergency contact): ____________________________________________</li><br>
-        <li>Signature: ________________________________________________</li><br>
-        <li>Approved by: _______________________________________________________________________</li>
-    </ul>
-
-    <p>Sign and return this form to TVS by any of the following (email is preferred):</p>
-    <ol>
-        <li>
-            Email to our Del Valle
-            <script type="text/javascript">
-                contact("delvalle", "trivalleystargazers.org", "coordinator");
-            </script>
-            as a signed document, or
-        </li>
-        <li>Mail to Tri-Valley Stargazers, P.O. Box 2476, Livermore CA 94551, or</li>
-        <li>Bring it to a regular TVS general meeting and hand it to an officer of the Club.</li>
-    </ol>
-
-    <p>
-        Upon approval, you will be given a map showing the location of the site and the combination to
-        the lock on the access gate.
-    </p>
-
-</div><!-- end div class=content -->
-
+<p>The East Bay Regional Park District permits TVS members with a valid, TVS-issued permit to use the designated Del Valle observing area for astronomy after public hours. Club membership alone does not grant this access.</p>
+<h2 class="subtitle">Permit requirements</h2>
+<ul>
+<li>You must be an adult TVS member in good standing, with annual dues paid. Minors may attend as guests under the permit rules.</li>
+<li>Arrange the mandatory site orientation with the <a href="mailto:delvalle@trivalleystargazers.org">TVS Del Valle Coordinator</a>. Bring government-issued photo identification showing your date of birth.</li>
+<li>At orientation, review, sign and date the User Agreement and provide your contact number. The coordinator co-signs it and emails your permit and supporting documents.</li>
+<li>Carry an electronic or paper copy of your permit whenever you use the site. Your permit expires if your annual TVS membership lapses.</li>
+<li>Follow the permit's rules and notification procedure on every visit. Do not use the site when a Red Flag Warning applies to Del Valle Regional Park.</li>
+</ul>
+<p>Current permit holders who need the latest notification procedure should <a href="mailto:delvalle@trivalleystargazers.org">email the TVS Del Valle Coordinator</a>. The coordinator checks current membership and the permit on file before emailing the information.</p>
+<h2 class="subtitle">Approved site guide</h2>
+<p>The complete approved guide contains the permit instructions, site rules, maps, and clickable section and contact links.</p>
+<ul>
+<li><a href="<?= e($siteGuide) ?>#page=1">How to obtain a permit</a></li>
+<li><a href="<?= e($siteGuide) ?>#page=2">Helpful site information</a></li>
+<li><a href="<?= e($siteGuide) ?>#page=4">How current permit holders can request the notification procedure</a></li>
+</ul>
+<p><a href="<?= e($siteGuide) ?>">Open or download the complete Del Valle site guide (PDF)</a>.</p>
+<object data="<?= e($siteGuide) ?>" type="application/pdf" width="100%" height="1050" title="Del Valle site guide">
+<p><a href="<?= e($siteGuide) ?>">Open the site guide in your PDF reader</a>.</p>
+</object>
 <?php include __DIR__ . '/includes/templates/footer.php'; ?>

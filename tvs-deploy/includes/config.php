@@ -67,7 +67,7 @@ define('DEFAULT_MEETING_LOCATION', 'Unitarian Universalist Church');
 define('DEFAULT_MEETING_ADDRESS', '1893 N. Vasco Rd., Livermore');
 
 // File upload settings
-define('MAX_UPLOAD_SIZE', 10 * 1024 * 1024); // 10 MB
+define('MAX_UPLOAD_SIZE', 20 * 1024 * 1024); // 20 MiB, including the November issue.
 define('ALLOWED_UPLOAD_TYPES', ['application/pdf']);
 
 // Month names for display

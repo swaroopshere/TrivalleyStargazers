@@ -13,11 +13,8 @@ $pageId = 'm_membership';
 include __DIR__ . '/includes/templates/header.php';
 ?>
 
-<script type="text/javascript">
-<!--
-    document.addEventListener('DOMContentLoaded', setupForm);
-//-->
-</script>
+<script src="membership.js?v=20261115" type="text/javascript" defer></script>
+
 
 <h1 class="title">Membership Application and Renewal</h1>
 
@@ -35,7 +32,7 @@ form below.  Then you can pay your dues using PayPal by filling out the
 <a href="pay.php" title="Pay your dues">payment form</a>.
 You do not need to have a PayPal account to do this, since PayPal will accept
 credit cards.  But if you prefer, you can click
-<a title="TVS Membership Application" href="pdfs/TVSapplication.pdf" target="_blank">here</a>
+<a title="TVS Membership Application" href="<?= e(publicDocumentPath('membership-application', 'pdfs/TVSapplication.pdf')) ?>" target="_blank">here</a>
 to download an application form in PDF format.  You can mail the form along with a
 check to Tri-Valley Stargazers, P.O. Box 2476, Livermore, CA 94551-2476.<br><br>
 
@@ -47,9 +44,9 @@ form below with your latest information before paying your
 Member agrees to hold Tri-Valley Stargazers, and any cooperating organizations or landowners, harmless from all
 claims of liability for any injury or loss sustained at a TVS function. TVS will not share information with anyone
 except as detailed in our
-<a href="privacy.pdf" title="Read our privacy policy">Privacy Policy</a>.<br><br>
+<a href="<?= e(publicDocumentPath('privacy', 'pdfs/privacy-policy-september-2022.pdf')) ?>" title="Read our privacy policy">Privacy Policy</a>.<br><br>
 
-<form class="application" name="application" action="">
+<form class="application" name="application" action="apply.php" method="post">
   <p>
    <label for="name">Name:</label>
    <input type="text" id="name" name="name" title="Enter your name here"
@@ -112,6 +109,8 @@ except as detailed in our
       onclick="document.getElementById('new').value = 'No';">
   </p>
 
+  <p id="applicationStatus" role="status" aria-live="polite"></p>
+  <noscript><p>Please enable JavaScript to submit online, or use the PDF application linked above.</p></noscript>
 </form>
 <br><br>
 

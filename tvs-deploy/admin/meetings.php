@@ -7,6 +7,8 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/publishing.php';
+requirePublisher();
 
 $pageTitle = 'Meetings';
 
@@ -37,8 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Check if meeting exists for this type
         $existing = dbQueryOne(
-            "SELECT id FROM meetings WHERE meeting_type = ? AND is_active = 1",
-            [$meetingType]
+            "SELECT id FROM meetings WHERE meeting_type = ? AND meeting_date = ? ORDER BY id DESC LIMIT 1",
+            [$meetingType, $meetingDate]
         );
 
         if ($meetingType === 'public') {
