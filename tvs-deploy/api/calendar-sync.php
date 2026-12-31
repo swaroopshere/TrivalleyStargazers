@@ -38,9 +38,19 @@ function fetchGroupsIoEvents(): array {
     $today = new DateTimeImmutable('now', new DateTimeZone('America/Los_Angeles'));
     $query = http_build_query(['start'=>$today->format('Y-m-d').'T00:00:00.000Z',
         'end'=>((int)$today->format('Y')+2).'-01-01T23:59:59.999Z','rsvponly'=>'false','timeZone'=>'local']);
-    $context = stream_context_create(['http'=>['timeout'=>30,'header'=>"X-Requested-With: XMLHttpRequest\r\nAccept: application/json\r\n"]]);
-    $response = @file_get_contents('https://groups.io/g/trivalleystargazers/fetchevents?'.$query,false,$context);
-    if ($response === false) throw new RuntimeException('Public calendar unavailable');
+    $url = 'https://groups.io/g/trivalleystargazers/fetchevents?'.$query;
+    if (function_exists('curl_init')) {
+        $curl = curl_init($url);
+        curl_setopt_array($curl,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>30,
+            CURLOPT_USERAGENT=>'TVS-CalendarSync/1.0 (+https://www.trivalleystargazers.org/)',
+            CURLOPT_HTTPHEADER=>['X-Requested-With: XMLHttpRequest','Accept: application/json']]);
+        $response=curl_exec($curl);$status=(int)curl_getinfo($curl,CURLINFO_RESPONSE_CODE);curl_close($curl);
+        if($response===false || $status!==200)throw new RuntimeException('Public calendar unavailable (HTTP '.$status.')');
+    } else {
+        $context = stream_context_create(['http'=>['timeout'=>30,'header'=>"X-Requested-With: XMLHttpRequest\r\nAccept: application/json\r\nUser-Agent: TVS-CalendarSync/1.0\r\n"]]);
+        $response = @file_get_contents($url,false,$context);
+        if ($response === false) throw new RuntimeException('Public calendar unavailable');
+    }
     $entries = json_decode($response,true);
     if (!is_array($entries) || !array_is_list($entries)) throw new RuntimeException('Invalid public calendar response');
     return parseGroupsPublicCalendarData($entries);
