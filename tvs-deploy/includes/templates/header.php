@@ -109,7 +109,7 @@ $showHero = $showHero ?? ($pageId === 'm_home');
                         <a href="about.php">General Info</a>
                         <a href="<?= e(publicDocumentPath('club-brochure', 'pdfs/TVSbrochure.pdf')) ?>" target="_blank">TVS Brochure</a>
                         <a href="official_documents.php">Official Documents</a>
-                        <a href="<?= e(publicDocumentPath('privacy', 'privacy.pdf')) ?>">Privacy Policy</a>
+                        <a href="<?= e(publicDocumentPath('privacy', 'pdfs/privacy-policy-september-2022.pdf')) ?>">Privacy Policy</a>
                         <a href="history.php">History</a>
                         <a href="speakers.php">Past Speakers</a>
                     </div>
@@ -213,7 +213,7 @@ $showHero = $showHero ?? ($pageId === 'm_home');
                 <a href="about.php">General Info</a>
                 <a href="<?= e(publicDocumentPath('club-brochure', 'pdfs/TVSbrochure.pdf')) ?>" target="_blank">TVS Brochure</a>
                 <a href="official_documents.php">Official Documents</a>
-                <a href="<?= e(publicDocumentPath('privacy', 'privacy.pdf')) ?>">Privacy Policy</a>
+                <a href="<?= e(publicDocumentPath('privacy', 'pdfs/privacy-policy-september-2022.pdf')) ?>">Privacy Policy</a>
                 <a href="history.php">History</a>
                 <a href="speakers.php">Past Speakers</a>
             </div>

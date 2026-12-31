@@ -130,10 +130,10 @@
     {
       "doc_type": "privacy",
       "title": "Privacy Policy",
-      "file_path": "privacy.pdf",
-      "filename": "privacy.pdf",
-      "file_size": 634347,
-      "sha256": "d5b17c7c81e8fd4ccae2f1f70c01a37be1a08ff36aa816076659d8be546bba4c"
+      "file_path": "pdfs/privacy-policy-september-2022.pdf",
+      "filename": "privacy-policy-september-2022.pdf",
+      "file_size": 633090,
+      "sha256": "a3d0b571baebcdf39d151504ec8e7a3d7da173c4a2c902c9eafaa5a1bdb71527"
     },
     {
       "doc_type": "membership-application",

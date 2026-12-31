@@ -85,7 +85,7 @@
             <div class="footer-bottom-content">
                 <p class="footer-copyright">
                     &copy; <?= date('Y') ?> Tri-Valley Stargazers. All rights reserved.
-                    <a href="<?= e(publicDocumentPath('privacy', 'privacy.pdf')) ?>" style="color: rgba(255,255,255,0.6); margin-left: 1rem;">Privacy Policy</a>
+                    <a href="<?= e(publicDocumentPath('privacy', 'pdfs/privacy-policy-september-2022.pdf')) ?>" style="color: rgba(255,255,255,0.6); margin-left: 1rem;">Privacy Policy</a>
                 </p>
                 <p class="footer-update">
                     Last updated: <?= e($lastUpdateDate ?? date('F j, Y')) ?>
