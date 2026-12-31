@@ -1,4 +1,23 @@
 <?php
+/** Normalize the anonymous Groups.io calendar feed, retaining occurrence identities. */
+function parseGroupsPublicCalendarData(array $entries): array {
+    $published=[];
+    foreach($entries as $entry) {
+        $title=html_entity_decode(strip_tags((string)($entry['title']??'')),ENT_QUOTES,'UTF-8');
+        $description=html_entity_decode(strip_tags((string)($entry['description']??'')),ENT_QUOTES,'UTF-8');
+        if(!empty($entry['is_canceled'])||!empty($entry['is_private'])||!empty($entry['is_member_only'])
+            ||preg_match('/\bboard\b|members?[ -]+only|tesla vintner/i',$title)
+            ||preg_match('/members?[ -]+only/i',$description))continue;
+        if(!$title||empty($entry['start'])||empty($entry['id']))continue;
+        try{$start=new DateTimeImmutable($entry['start'],new DateTimeZone('America/Los_Angeles'));}catch(Exception $e){continue;}
+        $utc=$start->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.v\Z');
+        if(preg_match('/club meeting/i',$title))$description='Club meetings are open to members and guests. See the calendar for current attendance and Zoom access details.';
+        $published[]=['id'=>'groupsio-public-'.hash('sha256',$entry['id'].'|'.$utc),'startDate'=>$entry['start'],
+            'title'=>$title,'description'=>$description,'location'=>$entry['location']??''];
+    }
+    return parsePublishedCalendarData(['events'=>$published]);
+}
+
 /** Normalize the published calendar JSON and the older flat event format. */
 function parsePublishedCalendarData(array $data): array {
     $entries=$data['events'] ?? $data;

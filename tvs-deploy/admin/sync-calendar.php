@@ -67,6 +67,10 @@ include __DIR__ . '/../includes/templates/admin_header.php';
     </div>
 <?php endif; ?>
 
+<?php if (!empty($syncResult['warning'])): ?>
+    <div class="alert alert-warning"><?= e($syncResult['warning']) ?></div>
+<?php endif; ?>
+
 <?php if ($error): ?>
     <div class="alert alert-error"><?= e($error) ?></div>
 <?php endif; ?>

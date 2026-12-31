@@ -17,22 +17,14 @@ require_once __DIR__ . '/../includes/calendar_data.php';
  */
 function syncGroupsIoCalendar(): array {
     try {
-        // Try to fetch from groups.io API
-        $events = fetchGroupsIoEvents();
-
-        if (empty($events)) {
-            // Fall back to reading existing calendar-data.json
-            $events = readLocalCalendarData();
-        }
-
-        if (empty($events)) {
-            return ['success' => false, 'error' => 'No events found', 'count' => 0];
-        }
+        $authoritative = true;
+        try { $events = fetchGroupsIoEvents(); }
+        catch (RuntimeException $e) { $authoritative = false; $events = readLocalCalendarData(); }
 
         // Store events in database
-        $count = storeEvents($events);
+        $count = storeEvents($events, $authoritative);
 
-        return ['success' => true, 'count' => $count];
+        return ['success' => true, 'count' => $count, 'warning' => $authoritative ? '' : 'The live calendar is unavailable. Loaded the last published calendar snapshot.'];
     } catch (Exception $e) {
         error_log('Calendar sync failed: ' . $e->getMessage());
         return ['success' => false, 'error' => $e->getMessage(), 'count' => 0];
@@ -43,49 +35,15 @@ function syncGroupsIoCalendar(): array {
  * Fetch events from groups.io API
  */
 function fetchGroupsIoEvents(): array {
-    $apiKey = GROUPS_IO_API_KEY;
-
-    if (empty($apiKey)) {
-        // No API key configured, return empty
-        return [];
-    }
-
-    $groupName = GROUPS_IO_GROUP;
-    $url = "https://api.groups.io/v1/group/{$groupName}/events";
-
-    $context = stream_context_create([
-        'http' => [
-            'method' => 'GET',
-            'header' => [
-                "Authorization: Bearer {$apiKey}",
-                'Accept: application/json'
-            ],
-            'timeout' => 30
-        ]
-    ]);
-
-    $response = @file_get_contents($url, false, $context);
-
-    if ($response === false) {
-        return [];
-    }
-
-    $data = json_decode($response, true);
-
-    if (!isset($data['events']) || !is_array($data['events'])) {
-        return [];
-    }
-
-    return array_map(function($event) {
-        return [
-            'event_id' => $event['id'] ?? uniqid(),
-            'title' => $event['title'] ?? 'Untitled Event',
-            'event_date' => $event['start_date'] ?? null,
-            'event_time' => $event['start_time'] ?? null,
-            'description' => $event['description'] ?? '',
-            'location' => $event['location'] ?? ''
-        ];
-    }, $data['events']);
+    $today = new DateTimeImmutable('now', new DateTimeZone('America/Los_Angeles'));
+    $query = http_build_query(['start'=>$today->format('Y-m-d').'T00:00:00.000Z',
+        'end'=>((int)$today->format('Y')+2).'-01-01T23:59:59.999Z','rsvponly'=>'false','timeZone'=>'local']);
+    $context = stream_context_create(['http'=>['timeout'=>30,'header'=>"X-Requested-With: XMLHttpRequest\r\nAccept: application/json\r\n"]]);
+    $response = @file_get_contents('https://groups.io/g/trivalleystargazers/fetchevents?'.$query,false,$context);
+    if ($response === false) throw new RuntimeException('Public calendar unavailable');
+    $entries = json_decode($response,true);
+    if (!is_array($entries) || !array_is_list($entries)) throw new RuntimeException('Invalid public calendar response');
+    return parseGroupsPublicCalendarData($entries);
 }
 
 /**
@@ -111,7 +69,10 @@ function readLocalCalendarData(): array {
 /**
  * Store events in database
  */
-function storeEvents(array $events): int {
+function storeEvents(array $events, bool $authoritative = false): int {
+    $pdo = db()->getConnection();
+    $pdo->beginTransaction();
+    try {
     $count = 0;
 
     foreach ($events as $event) {
@@ -163,7 +124,16 @@ function storeEvents(array $events): int {
     // Clean up old events (more than 1 year old)
     dbExecute("DELETE FROM calendar_cache WHERE event_date < DATE_SUB(CURDATE(), INTERVAL 1 YEAR)");
 
+    if ($authoritative) {
+        $ids=array_column($events,'event_id');
+        $sql="DELETE FROM calendar_cache WHERE event_id LIKE 'groupsio-public-%' AND event_date>=? AND event_date<?";
+        $params=[date('Y-m-d'),((int)date('Y')+2).'-01-01'];
+        if($ids){$sql.=' AND event_id NOT IN ('.implode(',',array_fill(0,count($ids),'?')).')';$params=array_merge($params,$ids);}
+        dbExecute($sql,$params);
+    }
+    $pdo->commit();
     return $count;
+    } catch (Throwable $e) { if($pdo->inTransaction())$pdo->rollBack(); throw $e; }
 }
 
 // If called directly from command line or as API
