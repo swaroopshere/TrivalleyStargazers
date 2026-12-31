@@ -9,6 +9,7 @@ AddHandler server-parsed .shtml
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteRule ^(?:documents|newsletters|images|pdfs)/.*\.(?:php[0-9]?|phtml|phar|cgi|pl|shtml)$ - [F,L,NC]
     RewriteCond %{HTTPS} off
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
     RewriteRule ^(?:data|includes|tools|tests|docs|vendor|node_modules)/ - [F,L]

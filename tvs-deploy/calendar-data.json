@@ -1,44 +1,32 @@
 {
     "source": "https://groups.io/g/trivalleystargazers/calendar",
-    "generated_at": "2026-11-18T22:28:09.974Z",
-    "range_start": "2026-11-18",
+    "generated_at": "2026-12-31T15:46:55.752Z",
+    "range_start": "2026-12-31",
     "range_end": "2028-01-01",
     "events": [
         {
-            "id": "groupsio-public-9f938f0ecbe1e88f9b700feb185d9f5d287ca3b8f1b93cb483c24995134e279c",
-            "date": "2026-11-20",
-            "title": "TVS Club Meeting",
-            "description": "Doors open at 7:00 PM and the meeting starts at 7:30 PM. Club meetings are open to members and guests. Please join us in person if you are able; virtual attendance is available via Zoom. Topic: StackingWizard and AstroWizard Intro and Application. Presenter: Eric Holland. See the website meeting announcement for full details.",
-            "location": "Unitarian Universalist Church, 1893 N. Vasco Rd., Livermore",
-            "time": "7:30 PM–9:00 PM",
-            "startDate": "2026-11-21T03:30:00.000Z",
-            "endDate": "2026-11-21T05:00:00.000Z",
-            "url": "https://groups.io/g/trivalleystargazers/viewevent?repeatid=33766&eventid=2677240&calstart=2026-11-20",
-            "category": "meeting"
-        },
-        {
-            "id": "groupsio-public-f931b7c4273c8de05d6c6e95ffe7f99f2559dcbd3857bb7ff3f7885228c65663",
-            "date": "2026-12-08",
-            "title": "Star Party at Vintage Hills Elementary",
-            "description": "Star Party for Vintage Hills Elementary School (1125 Concord Street Pleasanton). This is a combination event between elementary school kids and Earth & Space science high school students. There is a blacktop area that is easily accessible by car. We need several scopes to make this a successful event. Let me know if you are able to attend.",
-            "location": "Vintage Hills Elementary 1125 Concord Street Pleasanton CA 94566",
-            "time": "6:00 PM–9:00 PM",
-            "startDate": "2026-12-09T02:00:00.000Z",
-            "endDate": "2026-12-09T05:00:00.000Z",
-            "url": "https://groups.io/g/trivalleystargazers/viewevent?eventid=3320922&calstart=2026-12-08",
+            "id": "groupsio-public-bc46d4bcf76ab84b0950f3e8e1f8b35528a0e6dabb4327d6126542079ecce6e9",
+            "date": "2027-01-09",
+            "title": "Public Star Party at Amador Rancho Community Center (San Ramon)",
+            "description": "Public Star Party at the Amador Rancho Community Center in San Ramon (1998 Rancho Park Loop, San Ramon, CA 94582). We'll set up on a soccer field there. Saturn, the Andromeda Galaxy, and the Orion Nebula will be visible. They are also looking for potentially one of us to give a short talk before observing. We have the Russell Room reserved as indoor space, which has electricity, in-room sink and wi-fi access. We can request a projector screen too, in case there is any information you might want to impart on participants before going outside, or if the weather is iffy. Let me know if you are interested in giving a talk or will be coming with a scope or binoculars. Thanks,",
+            "location": "1998 Rancho Park Loop, San Ramon, CA 94582",
+            "time": "7:00 PM–9:00 PM",
+            "startDate": "2027-01-10T03:00:00.000Z",
+            "endDate": "2027-01-10T05:00:00.000Z",
+            "url": "https://groups.io/g/trivalleystargazers/viewevent?eventid=3378592&calstart=2027-01-09",
             "category": "starparty"
         },
         {
-            "id": "groupsio-public-3838b00d5539f3a1069609bb3a9cd7578b800262341b6f9388535f6477ed955e",
-            "date": "2026-12-18",
-            "title": "TVS Club Meeting",
-            "description": "Club meetings are open to members and guests. See the calendar for current attendance and Zoom access details.",
-            "location": "Zoom meeting",
-            "time": "7:30 PM–9:00 PM",
-            "startDate": "2026-12-19T03:30:00.000Z",
-            "endDate": "2026-12-19T05:00:00.000Z",
-            "url": "https://groups.io/g/trivalleystargazers/viewevent?repeatid=33766&eventid=2677242&calstart=2026-12-18",
-            "category": "meeting"
+            "id": "groupsio-public-328b8deca9da9da3d8ee26dcebf11b8d71828769fd5162b38ce590c2967860de",
+            "date": "2027-01-11",
+            "title": "Marylin Avenue Family Science Night",
+            "description": "Marylin Avenue Family Science Night. Runs from 5:00-7:00 on January 11th. The sun will set at 5:08, but the moon is up, and Saturn will be visible soon after sunset. Let me know if you are planning on coming.",
+            "location": "Marylin Avenue 800 Marylin Ave, Livermore, CA 94551",
+            "time": "5:00 PM–7:00 PM",
+            "startDate": "2027-01-12T01:00:00.000Z",
+            "endDate": "2027-01-12T03:00:00.000Z",
+            "url": "https://groups.io/g/trivalleystargazers/viewevent?eventid=3360333&calstart=2027-01-11",
+            "category": "outreach"
         },
         {
             "id": "groupsio-public-0f1462966c1a9113284dfb67aabdddc91079fdb0a04864ff43109beec45e781b",
@@ -113,6 +101,18 @@
             "category": "meeting"
         },
         {
+            "id": "groupsio-public-37a0b475ae69fcccf380f530277a66704f4608433643aea843372da8d9bfd2f6",
+            "date": "2027-03-13",
+            "title": "Public Star Party at Sunol Regional Wilderness",
+            "description": "Public star party at Sunol Regional Wilderness. Set up 6:00. Observing starts 6:30 pm, ends about 8:30. Map to the parking lot we will be setting up in https://maps.app.goo.gl/sGxWWiah37SY7rhN8 . Moon is about 1st quarter, Jupiter and Mars will be visible after sunset. Please let me know if you are planning on bringing a telescope or binoculars to share with the public.",
+            "location": "1895 Geary Road, Sunol",
+            "time": "6:30 PM–8:30 PM",
+            "startDate": "2027-03-14T02:30:00.000Z",
+            "endDate": "2027-03-14T04:30:00.000Z",
+            "url": "https://groups.io/g/trivalleystargazers/viewevent?eventid=3378591&calstart=2027-03-13",
+            "category": "starparty"
+        },
+        {
             "id": "groupsio-public-91eb48161919291798ac674a4a1b2b05225c177c6f183d6866bea5594ed26c8c",
             "date": "2027-03-19",
             "title": "TVS Club Meeting",
@@ -135,6 +135,18 @@
             "endDate": "2027-04-17T04:00:00.000Z",
             "url": "https://groups.io/g/trivalleystargazers/viewevent?repeatid=33766&eventid=3148406&calstart=2027-04-16",
             "category": "meeting"
+        },
+        {
+            "id": "groupsio-public-899983fc07070c5d83e97fcefde71c6a59c7be228bc40ce7a1ce6df70c0b6564",
+            "date": "2027-05-08",
+            "title": "Public Star Party at Sunol Regional Wilderness",
+            "description": "Public star party at Sunol Regional Wilderness. Set up 7:30. Observing starts 8:00 pm, ends about 10 pm. Map to the parking lot we will be setting up in https://maps.app.goo.gl/sGxWWiah37SY7rhN8 . Moon is a bit before 1st quarter, Jupiter and Mars are visible after sunset. Please let me know if you are planning on bringing a telescope or binoculars to share with the public.",
+            "location": "1895 Geary Road, Sunol",
+            "time": "8:00 PM–10:00 PM",
+            "startDate": "2027-05-09T03:00:00.000Z",
+            "endDate": "2027-05-09T05:00:00.000Z",
+            "url": "https://groups.io/g/trivalleystargazers/viewevent?eventid=3378583&calstart=2027-05-08",
+            "category": "starparty"
         },
         {
             "id": "groupsio-public-62eeb40bdbfbaf10a4432a1e6f79213d7ce4286030129cfcf6ccddad6f3a9588",

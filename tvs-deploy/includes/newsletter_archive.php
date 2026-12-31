@@ -1,4 +1,11 @@
 <?php
+/** Prefer the editor's selection; discovery is a fallback for legacy FTP publishing. */
+function publishedCurrentNewsletter(?array $selected, array $archive, string $root): ?array {
+    if ($selected && publishedNewsletterFile($root, $selected['file_path'])) return $selected;
+    $year = $archive ? reset($archive) : [];
+    return $year ? reset($year) : null;
+}
+
 /** Resolve only published newsletter paths, including the unchanged legacy archive. */
 function publishedNewsletterFile(string $root, string $path): ?string {
     if (!preg_match('~^newsletters/[12][0-9]{3}/(?:tvsnews[0-9]{4}\.pdf|[0-9]{4}/index\.html?)$~i', $path)) return null;

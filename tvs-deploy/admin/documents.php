@@ -7,6 +7,8 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/publishing.php';
+requirePublisher();
 
 $pageTitle = 'Official Documents';
 
@@ -78,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $file = $_FILES['document'];
         $allowedTypes = ['application/pdf'];
-        $maxSize = 10 * 1024 * 1024; // 10MB
+        $maxSize = MAX_UPLOAD_SIZE;
 
         // Validate file type
         $finfo = finfo_open(FILEINFO_MIME_TYPE);
@@ -90,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($file['size'] > $maxSize) {
-            redirect('documents.php', 'File size must be less than 10MB.', 'error');
+            redirect('documents.php', 'File exceeds the maximum upload size.', 'error');
         }
 
         // Create documents directory if it doesn't exist
@@ -99,19 +101,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mkdir($uploadDir, 0755, true);
         }
 
-        // Generate filename
-        $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-        $filename = $doc['doc_type'] . '_' . date('Y') . '.' . $extension;
+        // New, server-chosen PDF names keep old links intact until metadata is saved.
+        $slug = preg_replace('/[^a-z0-9_-]/', '', strtolower($doc['doc_type']));
+        $filename = $slug . '_' . date('Y') . '_' . bin2hex(random_bytes(8)) . '.pdf';
         $filePath = 'documents/' . $filename;
         $fullPath = ROOT_PATH . '/' . $filePath;
-
-        // Delete old file if exists
-        if ($doc['file_path'] && file_exists(ROOT_PATH . '/' . $doc['file_path'])) {
-            unlink(ROOT_PATH . '/' . $doc['file_path']);
-        }
-
-        // Move uploaded file
-        if (move_uploaded_file($file['tmp_name'], $fullPath)) {
+        if (storePublishedPdf($file, $fullPath)) {
             dbExecute(
                 "UPDATE official_documents SET filename = ?, file_path = ?, file_size = ?, uploaded_by = ?, updated_at = NOW()
                  WHERE id = ?",

@@ -19,8 +19,7 @@ foreach (getNewsletterYears() as $yearData) {
     $history = array_merge($history, getNewslettersByYear((int)$yearData['year']));
 }
 $archive = publishedNewsletterArchive($history, ROOT_PATH);
-$latestYear = $archive ? reset($archive) : [];
-$currentNewsletter = $latestYear ? reset($latestYear) : null;
+$currentNewsletter = publishedCurrentNewsletter(getCurrentNewsletter(), $archive, ROOT_PATH);
 $years = array_map(function ($year) { return ['year' => $year]; }, array_keys($archive));
 
 include __DIR__ . '/includes/templates/header.php';

@@ -120,10 +120,18 @@ function dbInsert(string $sql, array $params = []): int {
  * Get the current public meeting
  */
 function getCurrentPublicMeeting(): ?array {
-    return dbQueryOne(
+    $meeting = dbQueryOne(
         "SELECT * FROM meetings WHERE meeting_type = 'public' AND is_active = 1
          AND meeting_date >= CURDATE() ORDER BY meeting_date ASC LIMIT 1"
     );
+    if ($meeting) return $meeting;
+    $calendar = dbQueryOne("SELECT * FROM calendar_cache WHERE event_date >= CURDATE()
+        AND title LIKE '%Club Meeting%' ORDER BY event_date ASC,event_time ASC LIMIT 1");
+    if (!$calendar) return null;
+    return ['id'=>null,'meeting_type'=>'public','meeting_date'=>$calendar['event_date'],
+        'meeting_time'=>$calendar['event_time'],'location'=>$calendar['location'],'location_address'=>'',
+        'description'=>$calendar['description'],'meeting_format'=>stripos($calendar['location'] ?? '', 'zoom') !== false ? 'zoom' : 'hybrid',
+        'presentation_topic'=>'','presenter_name'=>'','presenter_title'=>'','presentation_abstract'=>'','presenter_bio'=>''];
 }
 
 /**

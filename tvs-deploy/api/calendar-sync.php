@@ -200,6 +200,12 @@ if (php_sapi_name() === 'cli' || !defined('INCLUDED_FROM_ADMIN')) {
             exit;
         }
 
+        require_once __DIR__ . '/../includes/publishing.php';
+        requirePublisher();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            http_response_code(405); header('Allow: POST'); echo json_encode(['success'=>false,'error'=>'POST required']); exit;
+        }
+        requireCSRF();
         $_SESSION['last_calendar_sync'] = time();
         $result = syncGroupsIoCalendar();
         echo json_encode($result);

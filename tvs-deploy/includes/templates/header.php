@@ -15,6 +15,9 @@ if (!defined('ROOT_PATH')) {
     require_once dirname(__DIR__) . '/config.php';
 }
 
+require_once dirname(__DIR__) . '/db.php';
+require_once dirname(__DIR__) . '/publishing.php';
+
 // Default values
 $pageTitle = $pageTitle ?? 'Tri-Valley Stargazers';
 $pageId = $pageId ?? '';
@@ -41,10 +44,10 @@ $showHero = $showHero ?? ($pageId === 'm_home');
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link href="tvs.css?v=20261115" rel="stylesheet" type="text/css">
+    <link href="tvs.css?v=20261231" rel="stylesheet" type="text/css">
 
     <!-- JavaScript -->
-    <script src="tvs.js?v=20261115" type="text/javascript" defer></script>
+    <script src="tvs.js?v=20261231" type="text/javascript" defer></script>
 
     <script type="text/javascript">
         var lastUpdateDate = "<?= e($lastUpdateDate) ?>";
@@ -104,9 +107,9 @@ $showHero = $showHero ?? ($pageId === 'm_home');
                     </a>
                     <div class="nav-dropdown">
                         <a href="about.php">General Info</a>
-                        <a href="pdfs/TVSbrochure.pdf" target="_blank">TVS Brochure</a>
+                        <a href="<?= e(publicDocumentPath('club-brochure', 'pdfs/TVSbrochure.pdf')) ?>" target="_blank">TVS Brochure</a>
                         <a href="official_documents.php">Official Documents</a>
-                        <a href="privacy.pdf">Privacy Policy</a>
+                        <a href="<?= e(publicDocumentPath('privacy', 'privacy.pdf')) ?>">Privacy Policy</a>
                         <a href="history.php">History</a>
                         <a href="speakers.php">Past Speakers</a>
                     </div>
@@ -208,9 +211,9 @@ $showHero = $showHero ?? ($pageId === 'm_home');
             </a>
             <div class="mobile-dropdown" id="aboutDropdown">
                 <a href="about.php">General Info</a>
-                <a href="pdfs/TVSbrochure.pdf" target="_blank">TVS Brochure</a>
+                <a href="<?= e(publicDocumentPath('club-brochure', 'pdfs/TVSbrochure.pdf')) ?>" target="_blank">TVS Brochure</a>
                 <a href="official_documents.php">Official Documents</a>
-                <a href="privacy.pdf">Privacy Policy</a>
+                <a href="<?= e(publicDocumentPath('privacy', 'privacy.pdf')) ?>">Privacy Policy</a>
                 <a href="history.php">History</a>
                 <a href="speakers.php">Past Speakers</a>
             </div>

@@ -9,6 +9,8 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/publishing.php';
+requirePublisher();
 
 $pageTitle = 'Calendar Sync';
 
@@ -24,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $apiUrl = SITE_URL . '/api/calendar-sync.php';
 
         // For local testing, use relative path
+        define('INCLUDED_FROM_ADMIN', true);
         include_once ROOT_PATH . '/api/calendar-sync.php';
 
         $result = syncGroupsIoCalendar();

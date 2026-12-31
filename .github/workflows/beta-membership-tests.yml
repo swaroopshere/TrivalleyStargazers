@@ -8,6 +8,10 @@ on:
       - 'tvs-deploy/tvs.js'
       - 'tvs-deploy/includes/membership_submission.php'
       - 'tvs-deploy/includes/legacy_asset_migration.php'
+      - 'tvs-deploy/admin/**'
+      - 'tvs-deploy/includes/**'
+      - 'tvs-deploy/.htaccess.release'
+      - 'tvs-deploy/.user.ini'
       - 'tvs-deploy/tools/migrate_legacy_assets.php'
       - 'tvs-deploy/data/legacy-ftp-assets-*.json'
       - 'tvs-deploy/tests/membership/**'
@@ -31,6 +35,7 @@ jobs:
       - run: php tvs-deploy/tests/membership/content-sync.test.php
       - run: php tvs-deploy/tests/membership/calendar.test.php
       - run: php tvs-deploy/tests/membership/legacy-assets.test.php
+      - run: php tvs-deploy/tests/membership/publishing.test.php
       - name: Existing PHP unit suite
         working-directory: tvs-deploy
         run: |

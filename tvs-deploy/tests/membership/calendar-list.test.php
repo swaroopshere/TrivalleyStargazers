@@ -20,3 +20,8 @@ $property=$reflection->getProperty('instance');$property->setValue(null,$db);
 $events=getAllUpcomingEvents(100,new DateTimeImmutable('2026-11-18 15:00:00',new DateTimeZone('America/Los_Angeles')));
 if(count($events)!==3 || $events[0]['title']!=='Later Today' || $events[1]['event_time']!=='18:00:00' || $events[2]['title']!=='Outreach STEAM Night') throw new RuntimeException('Upcoming-only outreach list regressed');
 echo "PASS meeting exclusion, past dates, elapsed same-day events and future outreach times\n";
+$pdo->exec("INSERT INTO calendar_cache VALUES('2027-01-15','19:30:00','TVS Club Meeting','Zoom meeting','Open to members and guests')");
+$pdo->sqliteCreateFunction('CURDATE',fn()=>'2026-12-31');
+$meeting=getCurrentPublicMeeting();
+if(!$meeting || $meeting['meeting_date']!=='2027-01-15' || $meeting['presentation_topic']!=='') throw new RuntimeException('Future meeting fallback should use confirmed calendar date without inventing a speaker');
+echo "PASS separate next-meeting card uses confirmed future calendar when no curated meeting is scheduled\n";
