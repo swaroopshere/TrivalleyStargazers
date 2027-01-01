@@ -44,7 +44,7 @@ $showHero = $showHero ?? ($pageId === 'm_home');
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link href="tvs.css?v=20261231" rel="stylesheet" type="text/css">
+    <link href="tvs.css?v=20270101-newsletter" rel="stylesheet" type="text/css">
 
     <!-- JavaScript -->
     <script src="tvs.js?v=20261231" type="text/javascript" defer></script>
