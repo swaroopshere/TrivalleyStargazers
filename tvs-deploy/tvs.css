@@ -1769,82 +1769,63 @@ div.footer table {
 }
 
 /* Newsletter Page */
-.newsletter-viewer {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-}
-
-.newsletter-viewer object {
-    display: block;
-}
-
-.newsletter-archive {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-.archive-year {
-    background: var(--color-bg-alt);
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-
-.archive-year summary {
-    cursor: pointer;
-    font-weight: 600;
-    padding: var(--space-4);
-    background: var(--color-bg-alt);
-    transition: background var(--transition-fast);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-}
-
-.archive-year summary::-webkit-details-marker {
-    display: none;
-}
-
-.archive-year summary::before {
-    content: "▶";
-    font-size: 0.75em;
-    transition: transform var(--transition-fast);
-}
-
-.archive-year[open] summary::before {
-    transform: rotate(90deg);
-}
-
-.archive-year summary:hover {
-    background: var(--color-border);
-}
-
-.archive-months {
-    padding: var(--space-4);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    background: white;
-}
-
-.archive-month-link {
-    display: inline-block;
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-primary);
-    color: white;
-    text-decoration: none;
-    border-radius: var(--radius);
-    font-size: var(--text-sm);
-    transition: all var(--transition-fast);
-}
-
-.archive-month-link:hover {
-    background: var(--color-primary-light);
-    color: white;
-    text-decoration: none;
-    transform: translateY(-1px);
+.newsletter-page { --newsletter-ink: #101a2e; --newsletter-gold: #dbc386; }
+.newsletter-intro { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
+.newsletter-eyebrow { margin: 0 0 .65rem; color: #6b5731; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.newsletter-intro h1 { margin: 0; color: var(--newsletter-ink); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.8rem, 6vw, 4.3rem); font-weight: 400; line-height: 1.05; letter-spacing: -.045em; }
+.newsletter-intro-copy { margin: .8rem 0 0; color: #5c6472; max-width: 38rem; }
+.newsletter-archive-jump { flex-shrink: 0; color: var(--newsletter-ink); font-size: .875rem; font-weight: 600; padding: .5rem 0; border-bottom: 1px solid #c9ae6b; }
+.newsletter-archive-jump span { margin-left: .6rem; }
+.newsletter-current { overflow: hidden; border: 1px solid #d9dfe6; border-radius: 1rem; box-shadow: 0 12px 35px rgba(16,26,46,.07); }
+.newsletter-issue-masthead { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 2rem; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); background: radial-gradient(ellipse at 100% 0%, #293d55 0, transparent 65%), #101a2e; color: white; }
+.newsletter-issue-copy { position: relative; z-index: 1; }
+.newsletter-current-label { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.1rem; color: var(--newsletter-gold); font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.newsletter-current-label span { width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; }
+.newsletter-issue-masthead h2 { margin: 0; color: #fff; font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 600; line-height: 1.14; letter-spacing: -.045em; }
+.newsletter-issue-masthead h2 span { color: #dbc386; font-weight: 400; }
+.newsletter-issue-copy > p:last-child { margin: 1rem 0 0; color: #ced7e3; font-size: .95rem; }
+.newsletter-edition-art { position: relative; flex: 0 0 190px; height: 164px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #dbc386; }
+.newsletter-edition-number { font-family: Georgia, 'Times New Roman', serif; font-size: 6rem; line-height: 1; opacity: .92; }
+.newsletter-edition-name { margin-top: .5rem; font-size: .6rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+.newsletter-orbit { position: absolute; inset: 18px -30px; border: 1px solid rgba(219,195,134,.3); border-radius: 50%; transform: rotate(-32deg); }
+.newsletter-orbit::before { content: ''; position: absolute; top: 10px; right: 27px; width: 6px; height: 6px; border-radius: 50%; background: #dbc386; box-shadow: 0 0 18px rgba(219,195,134,.5); }
+.newsletter-orbit::after { content: ''; position: absolute; inset: -24px 30px; border: 1px solid rgba(219,195,134,.12); border-radius: 50%; }
+.newsletter-reader-caption { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .9rem 1.5rem; background: #f6f4ef; border-bottom: 1px solid #d9dfe6; }
+.newsletter-reader-caption > span { color: #394353; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+.newsletter-reader-caption p { margin: 0; color: #606975; font-size: .75rem; }
+.newsletter-page .newsletter-viewer { background: #272727; }
+.newsletter-page .newsletter-viewer object { display: block; width: 100%; height: clamp(650px, 85vh, 1100px); }
+.newsletter-viewer-fallback { margin: 0; padding: 2rem; color: #fff; }
+.newsletter-viewer-fallback a { color: #e7d8ae; }
+.newsletter-archive-section { margin-top: 3.5rem; scroll-margin-top: 6rem; }
+.newsletter-archive-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.newsletter-archive-heading h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.025em; }
+.newsletter-archive-count { flex-shrink: 0; padding: .4rem .75rem; color: #5f6672; background: #f3f4f6; border: 1px solid #e1e4e9; border-radius: 2rem; font-size: .75rem; }
+.newsletter-page .newsletter-archive { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; gap: .75rem; }
+.newsletter-page .archive-year { border: 1px solid #e1e4e9; border-radius: .6rem; overflow: hidden; background: #fff; }
+.newsletter-page .archive-year summary { display: flex; align-items: center; gap: .7rem; padding: 1rem; font-weight: 600; cursor: pointer; list-style: none; }
+.newsletter-page .archive-year summary::-webkit-details-marker { display: none; }
+.newsletter-page .archive-year summary::before { content: '+'; color: #8b713e; font-size: 1.1rem; font-weight: 400; }
+.newsletter-page .archive-year[open] summary::before { content: '\2212'; }
+.newsletter-page .archive-year summary .text-muted { margin-left: auto; font-size: .75rem; font-weight: 400; }
+.newsletter-page .archive-year summary:hover { background: #f7f5f0; }
+.newsletter-page .archive-year[open] summary { background: #f7f5f0; border-bottom: 1px solid #e1e4e9; }
+.newsletter-page .archive-months { padding: .75rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.newsletter-page .archive-month-link { padding: .35rem .55rem; border-radius: .3rem; background: #f1f3f6; color: #26364d; font-size: .75rem; text-decoration: none; }
+.newsletter-page .archive-month-link:hover { background: #e7dcc2; color: #101a2e; }
+.newsletter-contribute { margin-top: 2rem; padding: 1.5rem 0 0; border-top: 1px solid #e1e4e9; color: #626b78; font-size: .875rem; }
+@media (max-width: 640px) {
+    .newsletter-intro { align-items: start; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+    .newsletter-issue-masthead { gap: .5rem; }
+    .newsletter-edition-art { flex-basis: 80px; height: 100px; }
+    .newsletter-edition-number { font-size: 4rem; }
+    .newsletter-edition-name { display: none; }
+    .newsletter-orbit { inset: 20px -20px; }
+    .newsletter-issue-masthead h2 span { display: block; }
+    .newsletter-reader-caption { align-items: start; flex-direction: column; gap: .3rem; padding: .8rem 1.25rem; }
+    .newsletter-page .newsletter-viewer object { height: 70vh; min-height: 480px; }
+    .newsletter-archive-section { margin-top: 2.5rem; }
+    .newsletter-page .newsletter-archive { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 }
 
 /* Organization logos */
